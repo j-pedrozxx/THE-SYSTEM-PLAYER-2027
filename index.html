@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05080f">
+  <meta name="description" content="THE SYSTEM — seu sistema pessoal de evolução para 2027.">
+  <title>THE SYSTEM // PLAYER 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="The System início">
+        <span class="brand-mark">S</span>
+        <span>THE<span class="cyan">SYSTEM</span><small>REAL LIFE PROGRESSION</small></span>
+      </a>
+      <div class="top-status"><span class="pulse"></span><span id="system-clock">SYSTEM ONLINE</span></div>
+      <div class="audio-controls">
+        <label class="toggle-label"><input type="checkbox" id="voice-toggle" checked><span>VOICE</span></label>
+        <label class="volume-label" title="Volume dos efeitos"><span>SFX</span><input id="sfx-volume" type="range" min="0" max="100" value="35"></label>
+        <button class="icon-button" id="test-voice" title="Testar voz" aria-label="Testar voz">◖))</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-grid">
+        <article class="panel player-panel">
+          <div class="panel-kicker">01 // PLAYER STATUS</div>
+          <div class="player-identity">
+            <div class="avatar" aria-hidden="true"><span>Ｐ</span><i></i></div>
+            <div class="identity-copy">
+              <div class="eyebrow">REGISTERED PLAYER</div>
+              <h1 id="player-name">SENHOR PEDRO</h1>
+              <p id="player-title">THE FUTURE BUILDER</p>
+              <div class="rank-line"><span class="rank-badge" id="rank">E</span><span id="level-label">LEVEL 1</span><span class="dot-separator">•</span><span id="gold-label">0 GOLD</span></div>
+            </div>
+          </div>
+          <div class="xp-block">
+            <div class="bar-heading"><span>EXPERIENCE POINTS</span><strong id="xp-label">0 / 500 XP</strong></div>
+            <div class="progress-track"><div class="progress-fill" id="xp-bar"></div><div class="progress-glow" id="xp-glow"></div></div>
+            <div class="bar-foot"><span id="xp-next">500 XP TO NEXT LEVEL</span><span id="xp-percent">0%</span></div>
+          </div>
+          <div class="player-meta">
+            <div><span>YEAR OBJECTIVE</span><strong>2027 // BUILD YOUR FUTURE</strong></div>
+            <div><span>ACTIVE STREAK</span><strong id="streak-label">0 DAYS</strong></div>
+            <div><span>MISSIONS DONE</span><strong id="missions-label">0</strong></div>
+          </div>
+        </article>
+
+        <article class="panel objective-panel">
+          <div class="panel-kicker">02 // PRIMARY DIRECTIVE</div>
+          <div class="directive-icon">✧</div>
+          <div class="eyebrow">MAIN QUEST · 2027</div>
+          <h2>CONSTRUIR UMA VIDA<br><span class="cyan">ESTÁVEL E LIVRE.</span></h2>
+          <p>Estudar, conquistar estabilidade profissional, cuidar da família, fortalecer seu relacionamento e preparar o futuro.</p>
+          <div class="objective-stats">
+            <div><strong>R$ 10.000</strong><span>OBJETIVO FINANCEIRO</span></div>
+            <div><strong>R$ 2.100</strong><span>RENDA-ALVO / MÊS</span></div>
+            <div><strong>02–03</strong><span>VIAGENS A DOIS</span></div>
+          </div>
+        </article>
+      </section>
+
+      <nav class="tabs" aria-label="Navegação principal">
+        <button class="tab active" data-view="overview">OVERVIEW</button>
+        <button class="tab" data-view="quests">QUESTS</button>
+        <button class="tab" data-view="skills">SKILL TREE</button>
+        <button class="tab" data-view="history">HISTORY</button>
+        <button class="tab" data-view="rewards">REWARD SHOP</button>
+        <button class="tab" data-view="goals">2027 PLAN</button>
+      </nav>
+
+      <section class="view active" id="view-overview">
+        <div class="section-heading"><div><div class="panel-kicker">03 // CHARACTER ATTRIBUTES</div><h2>PLAYER <span class="cyan">ATTRIBUTES</span></h2></div><span class="section-note">AUTO-LEVELING ENABLED</span></div>
+        <div class="attributes-grid">
+          <article class="panel attribute-card"><div class="attribute-top"><span>INT</span><b id="int-value">1</b></div><h3>INTELLIGENCE</h3><p>Estudo, leitura técnica, questões e resolução de problemas.</p><div class="mini-track"><i id="int-bar"></i></div></article>
+          <article class="panel attribute-card"><div class="attribute-top"><span>STR</span><b id="str-value">1</b></div><h3>STRENGTH</h3><p>Treino, mobilidade, sono e hábitos de saúde.</p><div class="mini-track"><i id="str-bar"></i></div></article>
+          <article class="panel attribute-card"><div class="attribute-top"><span>AGI</span><b id="agi-value">1</b></div><h3>AGILITY</h3><p>Execução, foco, Pomodoro e entrega de tarefas.</p><div class="mini-track"><i id="agi-bar"></i></div></article>
+          <article class="panel attribute-card"><div class="attribute-top"><span>PER</span><b id="per-value">1</b></div><h3>PERCEPTION</h3><p>Planejamento, análise, criatividade e reflexão.</p><div class="mini-track"><i id="per-bar"></i></div></article>
+          <article class="panel attribute-card"><div class="attribute-top"><span>WIS</span><b id="wis-value">1</b></div><h3>WISDOM</h3><p>Consistência, revisão, disciplina e responsabilidade.</p><div class="mini-track"><i id="wis-bar"></i></div></article>
+          <article class="panel radar-panel"><div><h3>ATTRIBUTE BALANCE</h3><p>Distribuição da sua evolução</p></div><canvas id="radar-chart" width="280" height="210" aria-label="Gráfico de atributos"></canvas></article>
+        </div>
+
+        <div class="two-column section-gap">
+          <article class="panel">
+            <div class="panel-heading"><div><div class="panel-kicker">04 // DAILY DIRECTIVES</div><h2>DAILY <span class="cyan">QUESTS</span></h2></div><button class="text-button" data-goto="quests">VIEW ALL ↗</button></div>
+            <div id="daily-quest-preview" class="quest-list"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><div class="panel-kicker">05 // PERFORMANCE</div><h2>WEEKLY <span class="cyan">TELEMETRY</span></h2></div></div>
+            <div class="metric-row"><span>FOCUS TIME</span><strong id="week-minutes">0 min</strong></div>
+            <div class="metric-row"><span>XP EARNED</span><strong id="week-xp">0 XP</strong></div>
+            <div class="metric-row"><span>QUEST COMPLETION</span><strong id="week-completion">0%</strong></div>
+            <div class="metric-row"><span>PERSONAL CONSISTENCY</span><strong id="consistency-score">0%</strong></div>
+            <p class="fine-print">Indicadores calculados com base apenas nos seus próprios registros. Não representam ranking social.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-quests">
+        <div class="section-heading"><div><div class="panel-kicker">06 // MISSION CONTROL</div><h2>QUEST <span class="cyan">CENTER</span></h2></div><span class="section-note" id="quest-date"></span></div>
+        <div class="two-column">
+          <article class="panel">
+            <div class="panel-heading"><div><div class="panel-kicker">RECURRING OBJECTIVES</div><h2>DAILY MISSIONS</h2></div><span class="tiny-tag">RESET DAILY</span></div>
+            <div id="daily-quest-list" class="quest-list"></div>
+            <form id="new-quest-form" class="inline-form">
+              <input id="new-quest-title" type="text" maxlength="55" placeholder="Nova missão diária..." required>
+              <select id="new-quest-category"><option value="study">Estudo</option><option value="health">Saúde</option><option value="career">Carreira</option><option value="life">Vida pessoal</option></select>
+              <button class="primary-button" type="submit">ADD QUEST +</button>
+            </form>
+          </article>
+          <article class="panel focus-panel">
+            <div class="panel-kicker">FOCUS PROTOCOL // SESSION LOGGER</div>
+            <h2>INITIATE <span class="cyan">FOCUS</span></h2>
+            <label class="field-label" for="session-category">DOMAIN</label>
+            <select id="session-category"><option value="study">CONCURSOS / ESTUDOS</option><option value="code">PROGRAMAÇÃO</option><option value="health">SAÚDE / TREINO</option><option value="reading">LEITURA</option><option value="career">CARREIRA / TRABALHO</option><option value="personal">DESENVOLVIMENTO PESSOAL</option></select>
+            <label class="field-label" for="session-topic">TOPIC / ACTION</label>
+            <input id="session-topic" type="text" maxlength="90" placeholder="Ex.: Português — interpretação de texto">
+            <div class="timer-display"><span id="timer-minutes">25</span><small>:</small><span id="timer-seconds">00</span></div>
+            <div class="timer-mode"><button class="mode-button active" data-minutes="25">POMODORO 25</button><button class="mode-button" data-minutes="50">DEEP WORK 50</button><button class="mode-button" data-minutes="custom">CUSTOM</button></div>
+            <div id="custom-duration-wrap" class="custom-duration hidden"><input id="custom-duration" type="number" min="1" max="180" value="30"><span>MINUTES</span></div>
+            <div class="timer-actions"><button class="primary-button" id="timer-start">START SESSION</button><button class="secondary-button" id="timer-pause" disabled>PAUSE</button><button class="ghost-button" id="timer-reset">RESET</button></div>
+            <div class="manual-log"><span>OR LOG A COMPLETED SESSION</span><button class="text-button" id="manual-log-button">+ LOG SESSION</button></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-skills">
+        <div class="section-heading"><div><div class="panel-kicker">07 // KNOWLEDGE ARCHITECTURE</div><h2>SKILL <span class="cyan">TREE</span></h2></div><span class="section-note">REAL-WORLD MASTERY</span></div>
+        <div class="skill-grid" id="skill-tree"></div>
+        <article class="panel skill-add-panel"><h3>REGISTER A SKILL DEVELOPMENT</h3><form id="skill-form" class="inline-form"><input id="skill-name" placeholder="Nova habilidade ou competência" maxlength="60" required><select id="skill-domain"><option value="study">Concursos</option><option value="code">Programação</option><option value="career">Carreira</option><option value="health">Saúde</option><option value="life">Vida pessoal</option></select><button class="primary-button">ADD SKILL +</button></form></article>
+      </section>
+
+      <section class="view" id="view-history">
+        <div class="section-heading"><div><div class="panel-kicker">08 // ACTIVITY RECORD</div><h2>MISSION <span class="cyan">HISTORY</span></h2></div><button class="text-button" id="export-data">EXPORT JSON ↓</button></div>
+        <article class="panel">
+          <div class="history-filters"><input id="history-search" placeholder="Search topic..."><select id="history-filter"><option value="all">All domains</option><option value="study">Study</option><option value="code">Code</option><option value="health">Health</option><option value="reading">Reading</option><option value="career">Career</option><option value="personal">Personal</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th>DATE</th><th>MISSION</th><th>DOMAIN</th><th>TIME</th><th>XP</th><th>GOLD</th></tr></thead><tbody id="history-table"></tbody></table></div>
+          <div id="history-empty" class="empty-state">Nenhuma missão registrada. Sua jornada começa com a primeira ação.</div>
+        </article>
+      </section>
+
+      <section class="view" id="view-rewards">
+        <div class="section-heading"><div><div class="panel-kicker">09 // EXCHANGE TERMINAL</div><h2>REWARD <span class="cyan">SHOP</span></h2></div><div class="gold-balance"><span>YOUR BALANCE</span><strong id="shop-gold">0 GOLD</strong></div></div>
+        <div class="reward-grid" id="reward-shop"></div>
+        <article class="panel reward-add"><h3>CREATE YOUR OWN REWARD</h3><form id="reward-form" class="inline-form"><input id="reward-name" placeholder="Ex.: 30 minutos de jogo" maxlength="55" required><input id="reward-cost" type="number" min="1" max="100000" placeholder="Gold necessário" required><button class="primary-button">CREATE REWARD +</button></form></article>
+        <p class="fine-print">Gold é uma moeda simbólica do sistema. Resgates representam compromissos pessoais; não são dinheiro real.</p>
+      </section>
+
+      <section class="view" id="view-goals">
+        <div class="section-heading"><div><div class="panel-kicker">10 // LONG-TERM DIRECTIVES</div><h2>PROJECT <span class="cyan">2027</span></h2></div><span class="section-note">PERSONAL ROADMAP</span></div>
+        <div class="goal-grid" id="goal-grid"></div>
+        <article class="panel goal-editor"><div class="panel-kicker">PLAYER CONFIGURATION</div><h3>UPDATE YOUR YEAR TARGETS</h3><form id="goal-form" class="goal-form">
+          <label>Meta de economia (R$)<input id="target-savings" type="number" min="0" value="10000"></label>
+          <label>Renda mensal desejada (R$)<input id="target-income" type="number" min="0" value="2100"></label>
+          <label>Viagens desejadas<input id="target-trips" type="number" min="0" max="20" value="2"></label>
+          <label>Reserva atual (R$)<input id="current-savings" type="number" min="0" value="0"></label>
+          <button class="primary-button" type="submit">SAVE OBJECTIVES</button>
+        </form></article>
+      </section>
+    </main>
+    <footer><span>THE SYSTEM // PLAYER 2027</span><span>YOUR REAL LIFE. YOUR REAL PROGRESSION.</span><span id="save-status">LOCAL SAVE ACTIVE</span></footer>
+  </div>
+
+  <div class="modal-backdrop hidden" id="reward-modal" role="dialog" aria-modal="true" aria-labelledby="reward-title">
+    <article class="reward-modal panel">
+      <button class="modal-close" id="modal-close" aria-label="Fechar">×</button>
+      <div class="modal-symbol">✧</div><div class="panel-kicker">SYSTEM NOTIFICATION // QUEST CLEARED</div>
+      <h2 id="reward-title">QUEST <span class="gold">COMPLETE</span></h2>
+      <p id="reward-summary" class="reward-summary"></p>
+      <div class="reward-gains"><div><strong id="reward-xp">+0 XP</strong><span>EXPERIENCE</span></div><div><strong id="reward-attribute">+0 INT</strong><span>ATTRIBUTE</span></div><div><strong id="reward-gold">+0 GOLD</strong><span>CREDITS</span></div></div>
+      <div class="insight-box"><span>REAL-WORLD APPLICATION</span><p id="reward-insight"></p></div>
+      <div class="insight-box next-step"><span>NEXT MICRO-QUEST</span><p id="reward-next"></p></div>
+      <div class="modal-actions"><button class="primary-button" id="modal-continue">CONTINUE</button><button class="secondary-button" id="modal-chain">START NEXT QUEST</button></div>
+    </article>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
